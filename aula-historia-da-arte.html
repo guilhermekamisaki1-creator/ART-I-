@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula Completa · Neoclassicismo, Romantismo e Barroco no Brasil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Spectral+SC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5efe2;
+  --paper-2:#efe7d6;
+  --ink:#26211b;
+  --ink-soft:#4a4137;
+  --ink-faint:#766b59;
+  --line:#d9cdb3;
+  --gold:#a8772a;
+  --gold-deep:#8a5f1f;
+  /* accents by movement */
+  --neo:#3f5b73;       /* slate / mármore — racionalismo */
+  --neo-soft:#e3e8ec;
+  --rom:#8c2f33;       /* carmim — emoção */
+  --rom-soft:#f0e0dd;
+  --bar:#a8772a;       /* ouro — talha dourada */
+  --bar-soft:#efe2c4;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:78px;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Spectral',Georgia,serif;
+  font-size:18px;
+  line-height:1.74;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(168,119,42,.05), transparent 38%),
+    radial-gradient(circle at 88% 78%, rgba(63,91,115,.05), transparent 42%);
+}
+
+/* ---------- barra de progresso ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;
+  background:linear-gradient(90deg,var(--gold),var(--rom));z-index:200;transition:width .12s linear;}
+
+/* ---------- navegação ---------- */
+nav{
+  position:sticky;top:0;z-index:150;
+  background:rgba(38,33,27,.97);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid #4a4137;
+}
+.nav-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;
+  justify-content:space-between;gap:18px;padding:13px 26px;flex-wrap:wrap;}
+.nav-brand{font-family:'Spectral SC',serif;color:var(--paper);
+  font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;}
+.nav-brand span{color:var(--gold);}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap;}
+.nav-links a{
+  font-family:'Spectral SC',serif;text-decoration:none;color:#cdc3b0;
+  font-size:.78rem;letter-spacing:.05em;padding:6px 13px;border-radius:30px;
+  transition:all .2s;border:1px solid transparent;}
+.nav-links a:hover{color:var(--paper);border-color:#5d5447;}
+.nav-links a .num{color:var(--gold);font-weight:600;margin-right:5px;}
+
+/* ---------- capa ---------- */
+header.hero{
+  max-width:1080px;margin:0 auto;padding:80px 26px 56px;text-align:center;
+}
+.kicker{font-family:'Spectral SC',serif;letter-spacing:.26em;
+  text-transform:uppercase;font-size:.8rem;color:var(--gold-deep);margin-bottom:22px;}
+header.hero h1{
+  font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.4rem,6vw,4rem);
+  line-height:1.08;letter-spacing:-.01em;margin-bottom:8px;
+}
+header.hero h1 em{font-style:italic;color:var(--gold-deep);}
+.hero-rule{width:64px;height:2px;background:var(--gold);margin:30px auto 24px;}
+.hero-sub{max-width:620px;margin:0 auto;color:var(--ink-soft);font-size:1.05rem;}
+.hero-meta{margin-top:30px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.hero-meta span{
+  font-family:'Spectral SC',serif;font-size:.74rem;letter-spacing:.07em;
+  background:var(--paper-2);border:1px solid var(--line);
+  padding:7px 15px;border-radius:30px;color:var(--ink-faint);}
+
+/* ---------- estrutura geral ---------- */
+main{max-width:880px;margin:0 auto;padding:0 26px 60px;}
+.movement{padding:62px 0 30px;border-top:1px solid var(--line);}
+.movement:first-of-type{border-top:none;}
+
+/* cabeçalho de cada movimento */
+.m-head{margin-bottom:38px;}
+.m-num{font-family:'Fraunces',serif;font-size:5.2rem;font-weight:400;
+  line-height:.8;opacity:.16;letter-spacing:-.03em;}
+.m-tag{display:inline-block;font-family:'Spectral SC',serif;font-size:.74rem;
+  letter-spacing:.16em;text-transform:uppercase;padding:5px 13px;border-radius:4px;
+  margin:14px 0 10px;}
+.m-head h2{font-family:'Fraunces',serif;font-weight:600;
+  font-size:clamp(2rem,5vw,3rem);line-height:1.06;letter-spacing:-.01em;}
+.m-head .period{font-style:italic;color:var(--ink-faint);font-size:1.02rem;margin-top:6px;}
+
+/* títulos internos */
+.eyebrow{
+  font-family:'Spectral SC',serif;font-size:.8rem;letter-spacing:.13em;
+  text-transform:uppercase;margin:46px 0 4px;display:flex;align-items:center;gap:12px;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:currentColor;display:block;flex:none;}
+h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.62rem;
+  line-height:1.2;margin:4px 0 16px;letter-spacing:-.01em;}
+h4{font-family:'Fraunces',serif;font-weight:600;font-size:1.17rem;
+  margin:26px 0 8px;color:var(--ink);}
+p{margin-bottom:15px;}
+p a{color:var(--gold-deep);}
+strong{font-weight:600;color:var(--ink);}
+em.term{font-style:normal;font-weight:600;border-bottom:1.5px dotted var(--gold);}
+
+/* parágrafo de visão geral com capitular */
+.overview{font-size:1.07rem;}
+.overview .drop::first-letter{
+  font-family:'Fraunces',serif;font-size:3.6rem;line-height:.78;
+  float:left;margin:8px 12px 0 0;font-weight:600;}
+
+/* listas */
+ul.lesson,ol.lesson{margin:8px 0 18px;padding-left:0;list-style:none;}
+ul.lesson li,ol.lesson li{position:relative;padding-left:30px;margin-bottom:11px;}
+ul.lesson li::before{content:"";position:absolute;left:6px;top:13px;
+  width:7px;height:7px;background:var(--gold);transform:rotate(45deg);}
+ol.lesson{counter-reset:li;}
+ol.lesson li{padding-left:42px;}
+ol.lesson li::before{counter-increment:li;content:counter(li);
+  position:absolute;left:0;top:2px;width:26px;height:26px;
+  font-family:'Spectral SC',serif;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center;
+  border:1.5px solid var(--gold);border-radius:50%;color:var(--gold-deep);}
+
+/* ---------- caixas ---------- */
+.box{border-radius:8px;padding:20px 24px;margin:22px 0;}
+.box .box-title{font-family:'Spectral SC',serif;font-size:.82rem;
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px;
+  display:flex;align-items:center;gap:9px;}
+.box .box-title .ic{font-size:1rem;}
+
+/* análise de obra */
+.work{background:var(--paper-2);border:1px solid var(--line);
+  border-left:4px solid var(--gold);}
+.work .meta{font-style:italic;color:var(--ink-faint);font-size:.92rem;margin-bottom:8px;}
+
+/* complemento externo */
+.complement{background:#eef1ec;border:1px dashed #9aab93;}
+.complement .box-title{color:#5a7150;}
+
+/* analogia / exemplo */
+.analogy{background:#f3ece0;border:1px solid var(--line);border-left:4px solid var(--neo);}
+.analogy .box-title{color:var(--neo);}
+
+/* esquema em texto */
+.scheme{background:#211d18;color:#ece3d2;border-radius:8px;
+  padding:22px 24px;margin:22px 0;font-size:.96rem;}
+.scheme .box-title{font-family:'Spectral SC',serif;font-size:.78rem;
+  letter-spacing:.13em;color:var(--gold);margin-bottom:14px;}
+.scheme pre{font-family:'Spectral',serif;white-space:pre-wrap;
+  line-height:1.6;font-size:.97rem;}
+.scheme .hl{color:var(--gold);font-weight:600;}
+.scheme .ar{color:#c98f8f;font-weight:600;}
+
+/* pegadinha */
+.trap{background:#f3e3d8;border:1px solid #d8b89e;border-left:4px solid #b5651d;}
+.trap .box-title{color:#9a4e12;}
+.trap ul.lesson li::before{background:#b5651d;}
+
+/* o que cai em prova */
+.exam{background:#26211b;color:#ece3d2;border-radius:8px;padding:24px 26px;margin:24px 0;}
+.exam .box-title{color:var(--gold);}
+.exam ul.lesson li{color:#ddd3c0;}
+.exam ul.lesson li::before{background:var(--gold);}
+.exam strong{color:#fff;}
+
+/* revisão final */
+.recap{background:var(--paper-2);border:1px solid var(--line);border-radius:8px;
+  padding:24px 26px;margin:26px 0;}
+.recap .box-title{color:var(--gold-deep);}
+.recap ol.lesson li::before{border-color:var(--gold);color:var(--gold-deep);}
+
+/* ---------- tabela comparativa ---------- */
+.table-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:8px;}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--paper-2);}
+caption{font-family:'Spectral SC',serif;font-size:.8rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-faint);padding:14px 16px 4px;text-align:left;}
+th,td{padding:11px 15px;text-align:left;border-bottom:1px solid var(--line);
+  vertical-align:top;}
+thead th{font-family:'Spectral SC',serif;font-size:.78rem;letter-spacing:.06em;
+  background:#26211b;color:var(--paper);}
+tbody th{font-family:'Fraunces',serif;font-weight:600;font-size:.93rem;
+  background:#e8dfca;width:24%;}
+tr:last-child td,tr:last-child th{border-bottom:none;}
+
+/* ---------- vídeos ---------- */
+.videos{margin:26px 0 8px;}
+.video-list{display:flex;flex-direction:column;gap:12px;}
+a.video{
+  display:flex;align-items:center;gap:16px;text-decoration:none;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:10px;
+  padding:15px 18px;color:var(--ink);transition:all .2s;
+}
+a.video:hover{border-color:var(--gold);background:#fff;transform:translateY(-2px);
+  box-shadow:0 8px 22px rgba(38,33,27,.1);}
+.v-play{flex:none;width:46px;height:46px;border-radius:50%;
+  background:var(--rom);display:flex;align-items:center;justify-content:center;}
+.v-play svg{width:18px;height:18px;fill:#fff;margin-left:3px;}
+.v-text{flex:1;}
+.v-text .v-name{font-family:'Fraunces',serif;font-weight:600;font-size:1.04rem;line-height:1.25;}
+.v-text .v-sub{font-size:.85rem;color:var(--ink-faint);font-style:italic;}
+.v-go{font-family:'Spectral SC',serif;font-size:.72rem;letter-spacing:.08em;
+  color:var(--gold-deep);flex:none;}
+
+/* ---------- acentos por movimento ---------- */
+#neoclassicismo .m-tag{background:var(--neo-soft);color:var(--neo);}
+#neoclassicismo .eyebrow,#neoclassicismo h3{color:var(--neo);}
+#neoclassicismo h3{color:var(--ink);}
+#neoclassicismo .m-num{color:var(--neo);}
+#neoclassicismo .v-play{background:var(--neo);}
+
+#romantismo .m-tag{background:var(--rom-soft);color:var(--rom);}
+#romantismo .eyebrow{color:var(--rom);}
+#romantismo .m-num{color:var(--rom);}
+#romantismo .analogy{border-left-color:var(--rom);}
+#romantismo .analogy .box-title{color:var(--rom);}
+#romantismo .v-play{background:var(--rom);}
+
+#barroco .m-tag{background:var(--bar-soft);color:var(--gold-deep);}
+#barroco .eyebrow{color:var(--gold-deep);}
+#barroco .m-num{color:var(--bar);}
+#barroco .analogy{border-left-color:var(--gold);}
+#barroco .analogy .box-title{color:var(--gold-deep);}
+#barroco .v-play{background:var(--gold-deep);}
+
+/* ---------- rodapé ---------- */
+footer{background:#211d18;color:#cdc3b0;text-align:center;padding:46px 26px;}
+footer .f-mark{font-family:'Spectral SC',serif;letter-spacing:.18em;
+  color:var(--gold);font-size:.82rem;margin-bottom:10px;}
+footer p{font-size:.9rem;max-width:560px;margin:0 auto 6px;color:#9a9082;}
+
+/* botão topo */
+#top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:#26211b;color:var(--paper);border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity .25s;font-size:1.1rem;z-index:120;}
+#top.show{opacity:1;pointer-events:auto;}
+
+/* tip rápida inline */
+.note{font-size:.92rem;color:var(--ink-faint);font-style:italic;
+  border-left:2px solid var(--line);padding-left:14px;margin:14px 0;}
+
+@media(max-width:620px){
+  body{font-size:16.5px;}
+  .nav-in{padding:11px 16px;}
+  .nav-brand{font-size:.72rem;}
+  .nav-links a{padding:5px 9px;font-size:.7rem;}
+  main{padding:0 18px 50px;}
+  header.hero{padding:54px 18px 40px;}
+  .box{padding:17px 18px;}
+  .m-num{font-size:4rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-in">
+    <div class="nav-brand">Ateliê de <span>Estudos</span> · História da Arte</div>
+    <div class="nav-links">
+      <a href="#neoclassicismo"><span class="num">I</span>Neoclassicismo</a>
+      <a href="#romantismo"><span class="num">II</span>Romantismo</a>
+      <a href="#barroco"><span class="num">III</span>Barroco no Brasil</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="kicker">Aula completa · 2º ano · Preparação para vestibulares</div>
+  <h1>Neoclassicismo, Romantismo<br>e o <em>Barroco no Brasil</em></h1>
+  <div class="hero-rule"></div>
+  <p class="hero-sub">Três momentos decisivos da história da arte ocidental e colonial — da razão iluminista à emoção romântica, e da fé esculpida em ouro nas igrejas mineiras. Uma aula construída do zero ao avançado, com análise de obras, esquemas, pegadinhas e o que mais cai em prova.</p>
+  <div class="hero-meta">
+    <span>· Análise de obras</span>
+    <span>· Esquemas visuais</span>
+    <span>· Pegadinhas de prova</span>
+    <span>· Vídeos recomendados</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================= -->
+<!-- ===================== I · NEOCLASSICISMO ====================== -->
+<!-- ============================================================= -->
+<section class="movement" id="neoclassicismo">
+  <div class="m-head">
+    <div class="m-num">I</div>
+    <div class="m-tag">A arte da razão</div>
+    <h2>O Neoclassicismo</h2>
+    <div class="period">Europa · últimas décadas do século XVIII e início do XIX</div>
+  </div>
+
+  <div class="eyebrow">Visão geral do tema</div>
+  <h3>A arte dos "novos tempos"</h3>
+  <div class="overview">
+    <p class="drop">O Neoclassicismo é, antes de tudo, a <strong>arte de uma revolução</strong>. Em 1789, a <strong>Revolução Francesa</strong> pôs fim ao Antigo Regime — a sociedade dividida em três estados (clero, nobreza e o restante da sociedade, o chamado Terceiro Estado). A <strong>burguesia consolidou seu poder político</strong> e firmou-se a concepção de que os seres humanos nascem livres, com igual capacidade de pensar e de decidir o próprio destino.</p>
+    <p>Esse novo mundo precisava de uma nova arte. Os estilos anteriores foram <strong>repudiados</strong>: o <em class="term">Rococó</em>, ligado ao poder aristocrático, e o <em class="term">Barroco</em>, ligado à arte sacra, não combinavam com um momento de valorização do <strong>racionalismo</strong> e de <strong>afastamento entre o Estado e a Igreja</strong>. Surge, então, o Neoclassicismo: um estilo de <strong>equilíbrio e harmonia na composição</strong> — ou seja, uma arte racional — capaz de expressar os princípios da Revolução: virtudes cívicas, republicanismo, amor à liberdade e à pátria e heroísmo.</p>
+  </div>
+
+  <div class="box complement">
+    <div class="box-title"><span class="ic">✦</span>Complemento para melhor compreensão</div>
+    <p style="margin-bottom:0"><strong>Iluminismo</strong> é o movimento intelectual do século XVIII que colocou a <strong>razão</strong> e a ciência acima da tradição e da fé como guias para o conhecimento e para a vida política. O Neoclassicismo é, no campo das artes visuais, a "tradução" estética dessas ideias: arte clara, ordenada e lógica, sem os exageros emotivos do Barroco.</p>
+  </div>
+
+  <div class="eyebrow">Por que se chama Neoclassicismo</div>
+  <h3>O retorno aos antigos — e os nomes do movimento</h3>
+  <p>O prefixo <strong>neo</strong> significa "novo". O estilo se chama <strong>Neo-clássico</strong> porque <strong>retoma os princípios da arte clássica greco-romana</strong>. Como foi <strong>mantido e financiado pelos governos europeus</strong>, que criaram escolas oficiais de arte, ele também é conhecido por outros dois nomes — e é essencial guardá-los:</p>
+  <ul class="lesson">
+    <li><strong>Arte acadêmica</strong> — porque era ensinada nas academias oficiais de belas-artes.</li>
+    <li><strong>Academicismo</strong> — o conjunto de regras, técnicas e convenções dessas academias.</li>
+  </ul>
+  <p>O estilo está diretamente associado a um acontecimento concreto: as <strong>escavações de Herculano e Pompeia</strong>, cidades soterradas pelo Vesúvio. Elas trouxeram à luz peças e ornamentos da Antiguidade que, embora já conhecidos pelos textos, <strong>jamais tinham sido vistos</strong> de fato — reacendendo o fascínio pelo mundo greco-romano.</p>
+
+  <div class="box analogy">
+    <div class="box-title"><span class="ic">◈</span>Para fixar — uma analogia</div>
+    <p style="margin-bottom:0">Pense no Neoclassicismo como um arquiteto que, depois de uma festa barulhenta e exagerada (o Barroco/Rococó), decide reformar a casa inteira usando como manual de instruções os <strong>templos gregos</strong>. Tudo passa a ser simétrico, calculado e contido — nada de improviso, nada de emoção descontrolada.</p>
+  </div>
+
+  <div class="eyebrow">Características</div>
+  <h3>As regras da "beleza perfeita"</h3>
+  <p>Para o pensamento neoclássico, a obra de arte deveria ser <strong>perfeitamente bela</strong>. Para isso, ela:</p>
+  <ul class="lesson">
+    <li><strong>Imitava as formas da natureza</strong>, mas sempre filtradas pelo modelo dos <strong>artistas clássicos greco-romanos</strong> e dos <strong>renascentistas italianos</strong>.</li>
+    <li>Era criada segundo <strong>técnicas e convenções ensináveis</strong> — ou seja, a arte virou algo que se aprende por regras.</li>
+  </ul>
+  <p>Daí nasceram dois traços marcantes — e duas palavras que caem em prova: o <em class="term">convencionalismo</em> (apego às convenções) e o <em class="term">tecnicismo</em> (apego à técnica). Esses traços tornaram-se <strong>predominantes nas academias de belas-artes</strong> e, mais tarde, seriam <strong>questionados e rejeitados pela arte moderna</strong>, que via neles um excesso de regras e falta de liberdade criativa.</p>
+
+  <div class="eyebrow">A arquitetura neoclássica</div>
+  <h3>Templos gregos para uma era nova</h3>
+  <p>Na construção civil e religiosa, a arquitetura neoclássica seguiu o modelo dos <strong>templos greco-romanos</strong> ou das <strong>edificações do Renascimento italiano</strong>. Dois exemplos são obrigatórios:</p>
+
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Obra · Panteão Nacional de Paris</div>
+    <p class="meta">Antiga Igreja de Santa Genoveva · 1757–1792 · projeto de Jacques-Germain Soufflot (1713–1780)</p>
+    <p style="margin-bottom:0">Soufflot foi <strong>um dos primeiros arquitetos neoclássicos</strong>. O templo foi encomendado pelo rei Luís XV para homenagear Santa Genoveva, padroeira de Paris. Com a <strong>Revolução de 1789</strong>, a igreja foi transformada no <strong>Panteão Nacional</strong> e passou a funcionar como <strong>mausoléu</strong> — lá estão sepultados, entre outros, o filósofo <strong>Rousseau</strong> e o escritor <strong>Victor Hugo</strong>. Repare no símbolo: um templo religioso vira monumento laico, exatamente o espírito do momento.</p>
+  </div>
+
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Obra · Porta de Brandemburgo</div>
+    <p class="meta">Berlim, Alemanha · 1788–1791 · arquiteto Carl Gotthard Langhans (1732–1808)</p>
+    <p style="margin-bottom:0">Composta por <strong>imponentes colunas dóricas</strong> que sustentam um pavimento retangular. Sobre ele está um conjunto escultórico de <strong>Johann Gottfried Schadow</strong> (1764–1850): uma <em class="term">quadriga</em> de bronze conduzida pela <strong>deusa da Vitória</strong>.</p>
+  </div>
+
+  <div class="box complement">
+    <div class="box-title"><span class="ic">✦</span>Complemento para melhor compreensão</div>
+    <p style="margin-bottom:0"><strong>Quadriga</strong> é uma carruagem puxada por <strong>quatro cavalos lado a lado</strong>, típica da Antiguidade greco-romana — usada em corridas e desfiles triunfais. As <strong>colunas dóricas</strong> são o tipo mais simples e robusto de coluna grega (sem base e com capitel liso), justamente as preferidas pelo Neoclassicismo por transmitirem sobriedade.</p>
+  </div>
+
+  <div class="eyebrow">A pintura neoclássica</div>
+  <h3>A herança de Rafael</h3>
+  <p>A pintura neoclássica inspirou-se na <strong>escultura clássica grega</strong> e na <strong>pintura renascentista italiana</strong> — sobretudo em <strong>Rafael Sanzio</strong>, mestre do <strong>equilíbrio da composição</strong> e da <strong>harmonia do colorido</strong>.</p>
+
+  <h4>Jacques-Louis David (1748–1825) — o pintor da Revolução</h4>
+  <p>É o <strong>representante mais conhecido</strong> da pintura desse período. Nasceu em Paris e foi considerado <strong>o pintor da Revolução Francesa</strong>. Mais tarde, quando <strong>Napoleão</strong> tomou o poder — apoiado pela burguesia —, David tornou-se <strong>pintor oficial do Império Napoleônico</strong>. Suas obras expressam um vibrante realismo, e algumas exprimem fortes emoções.</p>
+
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Obra-chave · A Morte de Marat</div>
+    <p class="meta">Jacques-Louis David · 1793 · óleo sobre tela, 165 × 128 cm · Museu Real de Belas Artes, Bruxelas</p>
+    <p>Marat era jornalista e simpatizante dos <strong>Jacobinos</strong>. Tinha uma doença de pele e, por isso, ficava imerso numa banheira várias vezes ao dia para aliviar o incômodo — e aproveitava o tempo para escrever. Foi durante um desses banhos que foi <strong>assassinado por Charlotte Corday</strong>.</p>
+    <p>A pintura aborda <strong>de modo grave</strong> esse momento histórico. A composição é <strong>simples e estática</strong>. Do <strong>fundo escuro</strong> sobressai o corpo, iluminado por um <strong>ponto de luz</strong>, criando um ambiente doloroso. É clara a <strong>releitura de pinturas religiosas</strong>: a cena lembra <strong>Caravaggio</strong> e a técnica do <strong>claro-escuro</strong>, e Marat é interpretado como um <strong>mártir da revolução</strong>.</p>
+    <p style="margin-bottom:0"><strong>Atenção ao ponto mais importante:</strong> há <strong>dramaticidade e sobriedade</strong> — e é justamente a sobriedade (a contenção, o silêncio da cena) que <strong>afasta a obra da estética barroca</strong>, apesar do tema dramático.</p>
+  </div>
+
+  <div class="box complement">
+    <div class="box-title"><span class="ic">✦</span>Complemento para melhor compreensão</div>
+    <p style="margin-bottom:0"><strong>Claro-escuro</strong> é a técnica de contraste forte entre áreas iluminadas e áreas em sombra, usada para dar volume e dramaticidade. Foi consagrada no Barroco por <strong>Caravaggio</strong>. Curiosamente, David a utiliza — mas a serviço da <strong>contenção</strong>, não do exagero.</p>
+  </div>
+
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Obra · Bonaparte Atravessando os Alpes</div>
+    <p class="meta">Jacques-Louis David · 1801 · óleo sobre tela, 261 × 221 cm · Castelo de Malmaison, França</p>
+    <p style="margin-bottom:0">É a face <strong>propagandística e heroica</strong> de David: aqui ele constrói a imagem idealizada de Napoleão como líder grandioso e triunfante — a arte a serviço do poder.</p>
+  </div>
+
+  <h4>Ingres (1780–1867) — o último guardião do Neoclassicismo</h4>
+  <p>Jean-Auguste Dominique Ingres viveu já no <strong>século XIX</strong>, quando o <strong>Romantismo</strong> era a tendência entre os pintores. Mesmo assim, ele <strong>conservou uma acentuada influência neoclássica</strong>, herdada de seu mestre <strong>David</strong>, cujo ateliê frequentou em 1779. Sua obra abrange composições mitológicas e literárias, nus, retratos e paisagens — sendo os <strong>retratos e os nus</strong> os destaques. Ingres soube registrar a fisionomia de pessoas célebres de seu tempo, ressaltando um aspecto de <strong>poder e confiança na individualidade</strong>.</p>
+
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Obra · Retrato de Louis-François Bertin</div>
+    <p class="meta">Ingres · 1832 · óleo sobre tela, 116 × 95 cm · Museu do Louvre</p>
+    <p style="margin-bottom:0">A figura humana aparece <strong>sem qualquer fantasia</strong>. As cores são poucas e os contornos, <strong>nítidos</strong>. A pintura expressa a <strong>firmeza e a determinação</strong> do personagem, que olha o observador diretamente, <strong>confiante em si</strong> — como convinha a um homem bem-sucedido do século XIX (a era da burguesia).</p>
+  </div>
+
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Obra · Banhista de Valpinçon</div>
+    <p class="meta">Ingres · 1808 · óleo sobre tela, 146 × 97 cm · Museu do Louvre</p>
+    <p style="margin-bottom:0">O nome vem do <strong>colecionador</strong> que comprou a obra. É uma representação <strong>serena do nu humano</strong>, suavizada pela delicadeza da luz refletida. A banhista sugere um <strong>erotismo ambíguo</strong>, justamente porque <strong>recusa encarar o espectador</strong>. Destacam-se os <strong>tons claros na pele</strong> e a <strong>técnica do desenho</strong> — uma das características mais fortes de Ingres.</p>
+  </div>
+
+  <div class="box scheme">
+    <div class="box-title">Esquema · A lógica do Neoclassicismo</div>
+<pre>Revolução Francesa (1789) <span class="ar">→</span> fim do Antigo Regime <span class="ar">→</span> poder da burguesia
+                                   <span class="ar">↓</span>
+        Repúdio ao <span class="hl">Rococó</span> (aristocracia) e ao <span class="hl">Barroco</span> (Igreja)
+                                   <span class="ar">↓</span>
+        Necessidade de uma arte <span class="hl">RACIONAL</span> (= equilíbrio + harmonia)
+                                   <span class="ar">↓</span>
+   NEOCLASSICISMO  =  Arte Acadêmica  =  Academicismo
+                                   <span class="ar">↓</span>
+   Modelo: arte clássica greco-romana + Renascimento italiano
+                                   <span class="ar">↓</span>
+   Arquitetura: <span class="hl">Panteão de Paris</span> · <span class="hl">Porta de Brandemburgo</span>
+   Pintura:     <span class="hl">David</span> (revolução/Napoleão) · <span class="hl">Ingres</span> (retratos/nus)</pre>
+  </div>
+
+  <div class="box trap">
+    <div class="box-title"><span class="ic">⚠</span>Pontos de atenção e pegadinhas</div>
+    <ul class="lesson">
+      <li><strong>Neoclassicismo ≠ ausência de drama.</strong> Há temas dramáticos (como a morte de Marat), mas tratados com <strong>sobriedade e contenção</strong>. Não confunda o tema com o estilo.</li>
+      <li><strong>Três nomes, um só estilo:</strong> Neoclassicismo = Arte Acadêmica = Academicismo. As provas trocam os nomes de propósito.</li>
+      <li><strong>Cuidado com a cronologia de Ingres:</strong> ele pinta no século XIX, em plena era romântica, mas é <strong>neoclássico</strong>. Foi aluno de David — não o coloque entre os românticos.</li>
+      <li><strong>David é "o pintor da Revolução" E o pintor oficial de Napoleão.</strong> As duas informações são verdadeiras e costumam ser cobradas juntas.</li>
+      <li>O "claro-escuro" aparece em David, mas <strong>não</strong> torna a obra barroca — o que define o estilo é a sobriedade da composição.</li>
+    </ul>
+  </div>
+
+  <div class="box exam">
+    <div class="box-title"><span class="ic">★</span>O que mais cai em prova</div>
+    <ul class="lesson">
+      <li>A relação <strong>Neoclassicismo ⇄ Revolução Francesa ⇄ Iluminismo ⇄ racionalismo</strong>.</li>
+      <li>Os três nomes do estilo e o motivo de cada um (clássico, academia, governos).</li>
+      <li><strong>Herculano e Pompeia</strong> como gatilho do interesse pela Antiguidade.</li>
+      <li>Análise de <strong>A Morte de Marat</strong>: composição estática, claro-escuro, Marat como mártir, sobriedade que a afasta do Barroco.</li>
+      <li>David como pintor da Revolução e do Império; Ingres como guardião do estilo, mestre dos <strong>retratos e nus</strong>.</li>
+      <li>Os pares <strong>convencionalismo / tecnicismo</strong> e a futura rejeição pela arte moderna.</li>
+    </ul>
+  </div>
+
+  <div class="videos">
+    <div class="eyebrow">Vídeos completos no YouTube</div>
+    <h3>Para aprofundar o Neoclassicismo</h3>
+    <p class="note">Vídeos públicos selecionados em resultados de busca. Clique para abrir diretamente a aula recomendada.</p>
+    <div class="video-list">
+      <a class="video" href="https://www.youtube.com/watch?v=Hc2IadZC2kQ" target="_blank" rel="noopener">
+        <span class="v-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="v-text">
+          <span class="v-name">Aula sobre a pintura no Neoclassicismo — História da Arte</span>
+          <span class="v-sub">Características do período e a retomada do estilo clássico</span>
+        </span>
+        <span class="v-go">ABRIR ▸</span>
+      </a>
+      <a class="video" href="https://www.youtube.com/watch?v=NeIbioFMk6o" target="_blank" rel="noopener">
+        <span class="v-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="v-text">
+          <span class="v-name">Neoclassicismo — Arte Neoclássica</span>
+          <span class="v-sub">Canal Culturonautas · contexto e principais artistas</span>
+        </span>
+        <span class="v-go">ABRIR ▸</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="box recap">
+    <div class="box-title"><span class="ic">✓</span>Revisão final · Neoclassicismo</div>
+    <ol class="lesson">
+      <li>É a <strong>arte da Revolução Francesa</strong> e do <strong>racionalismo iluminista</strong>; rejeita o Rococó e o Barroco.</li>
+      <li>Busca <strong>equilíbrio e harmonia</strong> e retoma o modelo <strong>greco-romano e renascentista</strong> (Rafael).</li>
+      <li>Também chamado de <strong>Arte Acadêmica</strong> ou <strong>Academicismo</strong>; impôs convencionalismo e tecnicismo.</li>
+      <li><strong>Arquitetura:</strong> Panteão de Paris (Soufflot) e Porta de Brandemburgo (Langhans).</li>
+      <li><strong>Pintura:</strong> David — pintor da Revolução e de Napoleão (<em>A Morte de Marat</em>); Ingres — retratos e nus (<em>Banhista de Valpinçon</em>).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- ======================= II · ROMANTISMO ====================== -->
+<!-- ============================================================= -->
+<section class="movement" id="romantismo">
+  <div class="m-head">
+    <div class="m-num">II</div>
+    <div class="m-tag">A arte da emoção</div>
+    <h2>O Romantismo</h2>
+    <div class="period">Europa · primeira metade do século XIX</div>
+  </div>
+
+  <div class="eyebrow">Visão geral do tema</div>
+  <h3>A revolta da emoção contra a regra</h3>
+  <div class="overview">
+    <p class="drop">O Romantismo só pode ser compreendido como uma <strong>reação direta ao Neoclassicismo</strong>. Se o estilo anterior buscou a <strong>objetividade e o racionalismo</strong> do Iluminismo, imitando a arte greco-romana e os mestres do Renascimento e submetendo-se às regras das escolas de belas-artes, os românticos fizeram exatamente o contrário: <strong>procuraram se libertar das convenções acadêmicas em favor da livre expressão</strong>.</p>
+    <p>Aos poucos, os valores românticos dominaram as artes, enfocando: a <strong>subjetividade</strong>, a <strong>emoção</strong>, os <strong>dramas humanos</strong>, os <strong>amores trágicos</strong>, os <strong>ideais utópicos</strong>, o <strong>nacionalismo</strong>, o <strong>pessimismo em relação à civilização</strong> e o desejo de retorno a uma <strong>natureza humana pura</strong>, não corrompida pela cultura.</p>
+  </div>
+
+  <div class="box analogy">
+    <div class="box-title"><span class="ic">◈</span>Para fixar — uma analogia</div>
+    <p style="margin-bottom:0">Se o neoclássico é o arquiteto que segue o manual à risca, o romântico é o <strong>artista que rasga o manual</strong>. Ele não quer pintar o que é "correto" — quer pintar o que <strong>sente</strong>: a tempestade, a revolta, a paixão, o medo. A pergunta muda de "isto está dentro das regras?" para "isto me <strong>emociona</strong>?".</p>
+  </div>
+
+  <div class="eyebrow">A pintura romântica</div>
+  <h3>O retorno da cor e da natureza</h3>
+  <p>Três mudanças técnicas definem a pintura romântica:</p>
+  <ul class="lesson">
+    <li>A <strong>cor foi novamente valorizada</strong> — havia perdido espaço para o desenho preciso e os contornos nítidos do Neoclassicismo.</li>
+    <li>Os <strong>contrastes de claro-escuro</strong> voltaram, agora usados para produzir <strong>efeitos de dramaticidade</strong> (e não de contenção).</li>
+    <li>A <strong>natureza</strong>, que no Neoclassicismo estava <strong>relegada a pano de fundo</strong>, <strong>ganhou importância</strong> e tornou-se protagonista.</li>
+  </ul>
+
+  <h4>Goya (1746–1828) — a luta pela liberdade</h4>
+  <p>O espanhol Goya é uma figura de transição: <strong>pintou temas neoclássicos</strong>, mas expressava em seus quadros um sentimento que <strong>mais tarde foi considerado romântico</strong>. Suas obras não são objetivas e frias — são carregadas de emoção.</p>
+
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Obra · Saturno Devorando um Filho</div>
+    <p class="meta">Goya · 1820–1823 · óleo sobre reboco transferido para tela, 143,5 × 81,4 cm · Museu do Prado, Espanha</p>
+    <p>Ao contrário de uma pintura neoclássica — <strong>objetiva e desprovida de emoção</strong> —, esta obra é <strong>carregada de horror, angústia, medo e insegurança</strong>. O <strong>jogo de luz e sombra</strong> e as <strong>formas grosseiras das pinceladas</strong> dão dramaticidade à cena.</p>
+    <p style="margin-bottom:0"><strong>O mito:</strong> Saturno (mitologia romana) ou Cronos (grega) mata o pai Urano e toma-lhe o poder. Com medo de ser destronado, passa a <strong>devorar os próprios filhos</strong> ao nascerem; no lugar de Zeus, engole uma pedra — e acaba, mais tarde, destronado pelo próprio Zeus. <strong>Leitura da obra:</strong> uma <strong>denúncia ao poder</strong> — lembra que o ser humano e o Estado não agem apenas pela racionalidade, mas também por interesses e desejos.</p>
+  </div>
+
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Obra-chave · O 3 de Maio em Madri ("Os Fuzilamentos")</div>
+    <p class="meta">Goya · 1814 · óleo sobre tela, 268 × 347 cm · Museu do Prado, Madri</p>
+    <p>As telas de Goya sobre guerras <strong>não são cenas heroicas e triunfais</strong>, como eram as de David ao pintar Napoleão. O tema aqui é a <strong>execução, por soldados franceses, de cidadãos espanhóis</strong> contrários à ocupação napoleônica da Espanha.</p>
+    <p style="margin-bottom:0">A <strong>luz concentra-se sobre o homem de camisa branca</strong>, de braços abertos e levantados, expressando a <strong>certeza da execução iminente</strong>, na sequência dos companheiros já tombados no chão. Como resumiu o crítico <strong>Lionello Venturi</strong>, a pintura de Goya é um <strong>símbolo eterno da revolta popular contra a opressão</strong>.</p>
+  </div>
+
+  <div class="box analogy">
+    <div class="box-title"><span class="ic">◈</span>Comparação direta — guarde isto</div>
+    <p style="margin-bottom:0">David pinta a guerra para <strong>glorificar o herói</strong> (Napoleão atravessando os Alpes). Goya pinta a guerra para <strong>denunciar a vítima</strong> (o povo fuzilado). Mesmo tema — guerra — duas visões opostas: uma <strong>idealiza</strong>, a outra <strong>humaniza e protesta</strong>.</p>
+  </div>
+
+  <h4>Delacroix (1798–1863) — a multidão agitada nas ruas</h4>
+  <p>O francês Delacroix foi <strong>o pintor que mais incorporou os ideais românticos</strong>.</p>
+
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Obra · Os Agitadores de Tânger</div>
+    <p class="meta">Delacroix · 1837–1838 · óleo sobre tela, 95,5 × 128,5 cm · Instituto de Artes de Mineápolis, EUA</p>
+    <p style="margin-bottom:0">A obra relaciona-se com a experiência de Delacroix no <strong>Marrocos</strong>, que visitou aos 29 anos como membro de uma missão para <strong>documentar os hábitos e costumes do país</strong>. É importante pelos elementos pictóricos que <strong>prenunciam a estética impressionista</strong> — a luminosidade do céu límpido e a luz intensamente refletida nas casas, em oposição às áreas de sombra.</p>
+  </div>
+
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Obra-chave · A Liberdade Guiando o Povo</div>
+    <p class="meta">Eugène Delacroix · 1830 · óleo sobre tela, 260 × 325 cm · Museu do Louvre, Paris</p>
+    <p>É a <strong>obra mais famosa de Delacroix</strong>. O tema é a <strong>multidão agitando-se na rua</strong>. A <strong>Liberdade</strong> — figura alegórica — empunha numa das mãos uma <strong>baioneta</strong> e, na outra, a <strong>bandeira da França</strong>, demonstrando senso de justiça e conduzindo a população revolucionária.</p>
+    <h4 style="margin-top:14px">Contexto histórico</h4>
+    <p>A obra faz referência à <strong>Revolução de 1830</strong>, na França. Contrários ao aumento dos impostos e aos desmandos absolutistas de <strong>Carlos X</strong>, a oposição liberal liderou uma revolta com apoio do povo. Durante <strong>três dias</strong>, as ruas de Paris foram tomadas por rebeldes, em conflitos violentos. Carlos X <strong>fugiu para a Inglaterra</strong>, receando ter o mesmo fim de Luís XVI, guilhotinado na Revolução Francesa. Mas a revolta <strong>não beneficiou as camadas populares</strong>: o duque <strong>Luís Felipe de Orleans</strong> assumiu o trono apoiado pela alta burguesia e ficou conhecido como o <strong>"rei burguês"</strong>.</p>
+    <h4 style="margin-top:14px">Análise visual</h4>
+    <p style="margin-bottom:0">A obra possui uma <strong>estrutura de pirâmide</strong>, que organiza a multidão e conduz o olhar ao topo, à bandeira. Ao fundo, aparecem as <strong>torres da Notre-Dame</strong>. Os <strong>fortes contrastes de sombra e luz</strong>, combinados com <strong>cores ousadas</strong>, acrescentam dramaticidade. O próprio Delacroix afirmou: <em>"e se não lutei pelo meu país, pelo menos terei pintado por ele"</em>.</p>
+  </div>
+
+  <div class="eyebrow">A paisagem romântica</div>
+  <h3>A natureza como protagonista — e a antecipação do Impressionismo</h3>
+  <p>A pintura de paisagem já havia sido desenvolvida no século XVIII, mas foi no <strong>período romântico</strong> que ganhou nova força. A <strong>paisagem romântica inglesa</strong> do século XIX caracteriza-se pelo seu <strong>realismo</strong> e pela <strong>reprodução das contínuas modificações das cores da natureza causadas pela luz solar</strong> — fundamentos que seriam, depois, trabalhados pelos <strong>impressionistas franceses</strong>.</p>
+
+  <div class="box complement">
+    <div class="box-title"><span class="ic">✦</span>Complemento para melhor compreensão</div>
+    <p style="margin-bottom:0">Guarde a ideia de <strong>ponte histórica</strong>: o Impressionismo (movimento posterior, francês) nasce em parte da observação de <strong>como a luz altera as cores</strong>. Os paisagistas ingleses do Romantismo — sobretudo Turner e Constable — foram os primeiros a explorar isso a fundo. Por isso, é correto dizer que eles <strong>anteciparam</strong> o Impressionismo.</p>
+  </div>
+
+  <h4>Turner (1775–1851) — a agitação na paisagem natural</h4>
+  <p>Turner pintou os <strong>grandes movimentos da natureza</strong>. Por meio do estudo da <strong>luz refletida</strong>, procurou descrever uma certa <strong>"atmosfera"</strong>.</p>
+
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Obra · Veneza, Vista da Igreja de Santa Maria da Saúde</div>
+    <p class="meta">Turner · 1835 · óleo sobre tela, 91,4 × 122,2 cm · Museu Metropolitano de Arte, Nova York</p>
+    <p>O efeito geral da "atmosfera" de Turner é o de uma paisagem com tal <strong>brilho</strong> que levou o pintor <strong>John Constable</strong> a chamar suas telas de <strong>"visões douradas"</strong>. Tecnicamente, os tons claros — como o <strong>amarelo e o laranja</strong> — são mantidos <strong>puros</strong>, ou seja, <strong>não foram neutralizados com branco</strong>; por isso parecem mais brilhantes, em oposição às áreas de cor neutralizadas.</p>
+    <p style="margin-bottom:0">Turner representa a natureza como um elemento <strong>sublime e arrebatador</strong>, com <strong>luz difusa</strong> e <strong>cores vibrantes</strong> que evocam <strong>emoção e transcendência</strong>. Sua Veneza é quase espiritual — sugere mais uma <strong>experiência sensorial</strong> do que uma descrição objetiva, refletindo o espírito romântico de exaltação do sublime e da subjetividade.</p>
+  </div>
+
+  <h4>John Constable (1776–1837) — a paisagem da vida cotidiana</h4>
+  <p>A natureza retratada por Constable é <strong>serena</strong> e profundamente ligada aos lugares onde o artista <strong>nasceu, cresceu e trabalhou</strong> ao lado do pai. Sua técnica detalhada revela <strong>admiração pela vida simples</strong> e pelo <strong>equilíbrio entre homem e paisagem</strong>. Era o quarto filho de um rico negociante de trigo e nasceu no vilarejo de <strong>East Bergholt</strong>, no condado inglês de Suffolk.</p>
+
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Obra · A Carroça de Feno</div>
+    <p class="meta">John Constable · 1821 · óleo sobre tela, 130,2 × 185,4 cm · Galeria Nacional, Londres</p>
+    <p>A <strong>luminosidade extraída do reflexo da luz natural na água</strong> confere à obra um brilho singular. Constable buscou transmitir o <strong>movimento, a vitalidade e a luz refletida</strong> que via no trecho de rio. O céu possui uma <strong>profundidade realista</strong>, e as <strong>nuvens ondulantes</strong> dão ritmo e movimento à cena.</p>
+    <p style="margin-bottom:0">O <strong>foco</strong> é uma tradicional <strong>carroça de madeira</strong> usada para carregar feno. Os <strong>dois trabalhadores rurais</strong> sobre ela acrescentam interesse humano e sugerem um modo de vida em <strong>sintonia com a natureza</strong>. À beira da água, um <strong>cachorro</strong> tem a função de <strong>direcionar o olhar do espectador</strong> para a carroça; um dos homens gesticula para o animal, sugerindo uma pequena história. Ao longe, uma <strong>lavadeira</strong> ilustra outro aspecto da vida rural.</p>
+  </div>
+
+  <div class="box scheme">
+    <div class="box-title">Esquema · Os quatro pintores do Romantismo</div>
+<pre>                       ROMANTISMO
+       (subjetividade · emoção · natureza · nacionalismo)
+                            |
+        ┌───────────────────┴───────────────────┐
+   A REVOLTA POLÍTICA                    A NATUREZA SUBLIME
+        |                                        |
+  <span class="hl">GOYA</span> (espanhol)                        <span class="hl">TURNER</span> (inglês)
+  · Saturno devorando um filho           · Veneza, vista da Igreja...
+  · Os Fuzilamentos (3 de maio)          · "visões douradas" · luz
+        |                                        |
+  <span class="hl">DELACROIX</span> (francês)                   <span class="hl">CONSTABLE</span> (inglês)
+  · A Liberdade Guiando o Povo           · A Carroça de Feno
+  · multidão · pirâmide · bandeira       · paisagem serena · cotidiano
+        |                                        |
+        └──────────► ambos os ramos ANTECIPAM o Impressionismo</pre>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Comparativo essencial · Neoclassicismo × Romantismo</caption>
+      <thead>
+        <tr><th>Critério</th><th>Neoclassicismo</th><th>Romantismo</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Valor central</th><td>Razão e objetividade (Iluminismo)</td><td>Emoção e subjetividade</td></tr>
+        <tr><th>Regras</th><td>Submissão às convenções acadêmicas</td><td>Libertação das convenções; livre expressão</td></tr>
+        <tr><th>Modelo</th><td>Arte greco-romana e Renascimento</td><td>Sentimento, imaginação, dramas humanos</td></tr>
+        <tr><th>Cor x desenho</th><td>Predomínio do desenho e do contorno nítido</td><td>Retorno e valorização da cor</td></tr>
+        <tr><th>Natureza</th><td>Pano de fundo secundário</td><td>Protagonista, sublime e arrebatadora</td></tr>
+        <tr><th>Guerra</th><td>Heroica e triunfal (David / Napoleão)</td><td>Denúncia e revolta popular (Goya)</td></tr>
+        <tr><th>Artistas</th><td>David, Ingres</td><td>Goya, Delacroix, Turner, Constable</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box trap">
+    <div class="box-title"><span class="ic">⚠</span>Pontos de atenção e pegadinhas</div>
+    <ul class="lesson">
+      <li><strong>Goya é figura de transição:</strong> tecnicamente pintou temas neoclássicos, mas sua emoção é romântica. As provas exploram exatamente essa ambiguidade.</li>
+      <li><strong>"A Liberdade" é alegoria, não uma pessoa real.</strong> Ela personifica o ideal de Liberdade — repare na bandeira e na baioneta.</li>
+      <li>A Revolução de 1830 <strong>não beneficiou o povo</strong>: quem subiu foi o "rei burguês", Luís Felipe de Orleans. Cuidado para não dizer que a revolta foi popular vitoriosa.</li>
+      <li><strong>Turner ≠ Constable.</strong> Turner = natureza agitada, sublime, "visões douradas". Constable = natureza serena, vida rural cotidiana. Não troque os dois.</li>
+      <li>Os paisagistas ingleses <strong>antecipam o Impressionismo</strong>, mas <strong>não são</strong> impressionistas — são românticos.</li>
+      <li>Romantismo na pintura ≠ "temas de amor". O termo abrange revolta, guerra, horror, nacionalismo e natureza.</li>
+    </ul>
+  </div>
+
+  <div class="box exam">
+    <div class="box-title"><span class="ic">★</span>O que mais cai em prova</div>
+    <ul class="lesson">
+      <li>O Romantismo como <strong>reação ao Neoclassicismo</strong> — o quadro comparativo acima é ouro puro.</li>
+      <li>Análise de <strong>A Liberdade Guiando o Povo</strong>: alegoria, estrutura piramidal, Revolução de 1830, Notre-Dame ao fundo.</li>
+      <li><strong>Os Fuzilamentos</strong> de Goya como crítica à guerra e à opressão (frase de Lionello Venturi).</li>
+      <li>A diferença entre a guerra <strong>heroica de David</strong> e a guerra <strong>denunciada por Goya</strong>.</li>
+      <li>A <strong>paisagem inglesa</strong> (Turner e Constable) antecipando o Impressionismo; o conceito de cores "puras" não neutralizadas.</li>
+      <li>As palavras-chave: <strong>subjetividade, emoção, nacionalismo, natureza, sublime, livre expressão</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="videos">
+    <div class="eyebrow">Vídeos completos no YouTube</div>
+    <h3>Para aprofundar o Romantismo</h3>
+    <p class="note">Vídeos públicos selecionados em resultados de busca. Clique para abrir diretamente a aula recomendada.</p>
+    <div class="video-list">
+      <a class="video" href="https://www.youtube.com/watch?v=vkGVJL0T2hs" target="_blank" rel="noopener">
+        <span class="v-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="v-text">
+          <span class="v-name">História da Arte: Romantismo</span>
+          <span class="v-sub">Tendências da pintura romântica, confronto com o Neoclassicismo e legado</span>
+        </span>
+        <span class="v-go">ABRIR ▸</span>
+      </a>
+      <a class="video" href="https://www.youtube.com/watch?v=05W5JspKQOs" target="_blank" rel="noopener">
+        <span class="v-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="v-text">
+          <span class="v-name">O que foi o Romantismo na história da arte?</span>
+          <span class="v-sub">Contexto histórico, características, obras e artistas</span>
+        </span>
+        <span class="v-go">ABRIR ▸</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="box recap">
+    <div class="box-title"><span class="ic">✓</span>Revisão final · Romantismo</div>
+    <ol class="lesson">
+      <li>É a <strong>reação ao Neoclassicismo</strong>: troca a razão pela <strong>emoção</strong> e as regras pela <strong>livre expressão</strong>.</li>
+      <li>Valoriza <strong>subjetividade, dramas humanos, nacionalismo, natureza</strong> e o pessimismo diante da civilização.</li>
+      <li>Tecnicamente: retorno da <strong>cor</strong>, claro-escuro dramático e a <strong>natureza como protagonista</strong>.</li>
+      <li><strong>Revolta política:</strong> Goya (<em>Os Fuzilamentos</em>) e Delacroix (<em>A Liberdade Guiando o Povo</em>).</li>
+      <li><strong>Paisagem inglesa:</strong> Turner (sublime, "visões douradas") e Constable (vida rural serena) — ambos <strong>antecipam o Impressionismo</strong>.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- =================== III · BARROCO NO BRASIL =================== -->
+<!-- ============================================================= -->
+<section class="movement" id="barroco">
+  <div class="m-head">
+    <div class="m-num">III</div>
+    <div class="m-tag">A fé esculpida em ouro</div>
+    <h2>O Barroco no Brasil</h2>
+    <div class="period">Brasil colônia · do século XVIII ao início do XIX</div>
+  </div>
+
+  <div class="eyebrow">Visão geral do tema</div>
+  <h3>Uma arte da fé, do ouro e da originalidade</h3>
+  <div class="overview">
+    <p class="drop">O <strong>Barroco</strong> e o <strong>Rococó</strong> desenvolveram-se no Brasil colônia <strong>do século XVIII até o início do XIX</strong>, principalmente na região de <strong>Minas Gerais</strong>, para onde houve grande afluxo de portugueses atraídos pelo <strong>ouro</strong>. Como na Europa, o Barroco brasileiro tinha um objetivo claro: <strong>propagar a fé</strong> católica.</p>
+    <p>Mas ele não foi uma simples cópia. O Barroco brasileiro incorporou <strong>características específicas</strong>, seja pelo uso de <strong>novos materiais</strong>, seja pela influência do <strong>Rococó</strong> — como a utilização de <strong>cores suaves (tom pastel)</strong>. É essa mistura que dá ao Barroco do Brasil a sua <strong>originalidade</strong>.</p>
+  </div>
+
+  <div class="eyebrow">A originalidade brasileira</div>
+  <h3>Por que Barroco e Rococó se fundiram aqui</h3>
+  <p>A mistura entre Barroco e Rococó ocorreu por uma razão prática: as <strong>igrejas levavam anos para serem construídas</strong>, e modificações iam sendo feitas ao longo do tempo. Mas há um ponto mais profundo — e muito cobrado:</p>
+  <ul class="lesson">
+    <li><strong>Na Europa</strong>, o Rococó nasceu ligado ao desenvolvimento da <strong>burguesia</strong> e à valorização do estilo de vida da <strong>aristocracia</strong>: era uma arte da "vida fútil da corte", uma <strong>reação laica</strong> (não religiosa) à arte religiosa do Barroco.</li>
+    <li><strong>No Brasil</strong>, como <strong>não havia uma burguesia economicamente forte</strong> e a <strong>vida cortesã praticamente inexistia</strong>, o Rococó <strong>desenvolveu-se ligado à arte religiosa</strong> — e não em oposição a ela.</li>
+  </ul>
+  <p>É exatamente essa inversão — um Rococó <strong>religioso</strong>, e não laico — que confere <strong>originalidade ao Barroco brasileiro</strong>.</p>
+
+  <div class="box analogy">
+    <div class="box-title"><span class="ic">◈</span>Para fixar — uma analogia</div>
+    <p style="margin-bottom:0">Na Europa, Barroco e Rococó eram como duas pessoas que se viraram de costas: um servia à Igreja, o outro à corte. No Brasil, por falta de uma "corte" para o Rococó servir, os dois <strong>acabaram trabalhando juntos na mesma igreja</strong>. Dessa convivência forçada nasceu algo novo — uma assinatura brasileira.</p>
+  </div>
+
+  <div class="eyebrow">Roteiro do Barroco</div>
+  <h3>Uma viagem pelas regiões</h3>
+  <p>O Barroco brasileiro não foi igual em todo o país: cada região teve <strong>materiais e condições econômicas próprios</strong>. Vamos percorrê-las.</p>
+
+  <h4>1 · Salvador — o Barroco da primeira capital</h4>
+  <p>No século XVII, <strong>Salvador</strong> era o centro econômico da região mais rica do Brasil e a <strong>capital da colônia</strong>. De lá saíam as riquezas para Portugal, e para lá se dirigiam artistas e comerciantes portugueses. Por isso, a cidade tem igrejas ricamente ornamentadas.</p>
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Destaque · Igreja de São Francisco de Assis</div>
+    <p class="meta">Salvador · erguida entre o final do século XVII e o início do XVIII</p>
+    <p>Nela destacam-se o <strong>interior revestido de talha dourada</strong> e a <strong>fachada esculpida em pedra calcária</strong>. O <strong>altar-mor</strong>, também em talha dourada, traz as imagens de <strong>São Francisco de Assis</strong> e de <strong>Cristo crucificado</strong>, de grande valor artístico.</p>
+    <p style="margin-bottom:0"><strong>Atualidade:</strong> conhecida como <strong>"Igreja de Ouro"</strong>, teve o teto desabado na tarde de <strong>5 de fevereiro de 2025</strong> — o acidente deixou uma jovem morta e cinco pessoas feridas.</p>
+  </div>
+  <div class="box complement">
+    <div class="box-title"><span class="ic">✦</span>Conceito-chave · Talha dourada</div>
+    <p style="margin-bottom:0"><strong>Talha dourada</strong> é uma técnica escultórica em que a <strong>madeira é talhada</strong> (esculpida) e, em seguida, <strong>dourada</strong> — ou seja, revestida por uma fina película de ouro. É a "marca registrada" do interior das igrejas barrocas brasileiras mais ricas.</p>
+  </div>
+
+  <h4>2 · Pernambuco e Paraíba — o Barroco do açúcar</h4>
+  <p>Em <strong>1759</strong>, Recife tornou-se sede da <strong>Companhia Comercial de Pernambuco e Paraíba</strong>, empresa que promoveu a produção e o comércio de <strong>açúcar, tabaco, algodão e madeira de lei</strong>. Desse período de apogeu econômico são as construções barrocas mais preservadas da capital pernambucana.</p>
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Destaque · Igreja de São Pedro dos Clérigos (Recife)</div>
+    <p class="meta">Obras iniciadas em 1728 · projeto de Manuel Ferreira Jácome (1677–1736) · concluída em 1782</p>
+    <p style="margin-bottom:0">Possui <strong>grande verticalidade</strong> — algo <strong>incomum nas igrejas brasileiras do século XVIII</strong> —, o que permitia usar as torres como <strong>mirantes e pontos de orientação</strong> para as pequenas embarcações. A fachada apresenta uma <strong>portada barroca monumental</strong>, com riqueza de detalhes talhados na pedra.</p>
+  </div>
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Destaque · Convento de Santo Antônio (João Pessoa, PB)</div>
+    <p class="meta">Conjunto: Igreja de São Francisco + convento + Capela da Ordem Terceira</p>
+    <p style="margin-bottom:0">Internamente, a igreja tem uma <strong>ampla nave</strong> que se comunica com a <strong>Capela da Ordem Terceira</strong>, inteiramente revestida de <strong>talha dourada e pinturas</strong>. A pintura do teto da nave central, graças a <strong>efeitos de perspectiva</strong>, cria uma <strong>ilusão de óptica</strong>: a sensação de um espaço que se projeta <strong>para além do teto</strong>.</p>
+  </div>
+
+  <h4>3 · Rio de Janeiro — o Barroco do escoamento do ouro</h4>
+  <p>A extração do ouro em Minas Gerais, no século XVIII, transformou o Rio de Janeiro, pois lá ficava o <strong>porto mais próximo</strong> para escoar o produto para fora da colônia. A cidade tornou-se um centro de intercâmbio comercial entre a região mineira e Portugal e cresceu tanto que, em <strong>1763, tornou-se a nova capital</strong>.</p>
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Destaque · Aqueduto da Carioca (Arcos da Lapa)</div>
+    <p class="meta">Rio de Janeiro · construído em 1723 · estilo arquitetônico românico</p>
+    <p style="margin-bottom:0">Famoso por suas <strong>ordens de arcos superpostos</strong>, foi feito com <strong>granito e argamassa de cal, areia e azeite de peixe</strong>. Os <strong>aquedutos</strong> eram sistemas de canalização e distribuição de água por grandes distâncias, comuns na Europa e construídos pelos romanos. Este levava as águas do rio Carioca até o largo da Carioca, sanando a falta de água na cidade. Hoje, serve de via para os <strong>bondinhos de Santa Teresa</strong>. <em>Atenção:</em> seu estilo é <strong>românico</strong>, não barroco — uma pegadinha clássica.</p>
+  </div>
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Destaque · Igreja de Nossa Senhora da Glória do Outeiro</div>
+    <p class="meta">Rio de Janeiro · 1720 · projeto do engenheiro militar português José Cardoso Ramalho</p>
+    <p style="margin-bottom:0">É uma das primeiras igrejas barrocas com <strong>planta de nave poligonal</strong>. Antes disso, as igrejas tinham <strong>três naves</strong> (uma central e duas laterais) ou <strong>uma única nave retangular</strong>, como um salão. Outros destaques: a <strong>ausência de talha dourada</strong> e a combinação harmoniosa de <strong>paredes brancas com pilastras de pedra</strong>.</p>
+  </div>
+
+  <h4>4 · São Paulo — o Barroco de uma região pobre</h4>
+  <p>A produção artística em São Paulo foi <strong>menor e menos expressiva</strong> que a de Minas Gerais, Bahia e Rio de Janeiro. Uma atitude de <strong>economia e sobriedade</strong> orientou os paulistas. As ordens religiosas construíram igrejas barrocas <strong>mais simples</strong>, com <strong>paredes de taipa de pilão</strong> e, em alguns casos, a <strong>substituição do douramento pela prata</strong>.</p>
+  <div class="box complement">
+    <div class="box-title"><span class="ic">✦</span>Conceito-chave · Taipa de pilão</div>
+    <p style="margin-bottom:0"><strong>Taipa de pilão</strong> é uma técnica construtiva em que se compacta <strong>terra úmida</strong>, socada com força (com um pilão) dentro de fôrmas de madeira, formando paredes maciças. É barata e típica de São Paulo — mas tem uma limitação importante: <strong>não permite criar espaços e formas complexas e sinuosas</strong>, exatamente o que o Barroco exigia.</p>
+  </div>
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Destaques de São Paulo</div>
+    <p><strong>Mosteiro da Luz:</strong> a construção começou em 1600, com uma capela em homenagem a Nossa Senhora da Luz; em 1774, com o Recolhimento da Luz, formou-se o conjunto de igreja e convento. Desde 1970 abriga o <strong>Museu de Arte Sacra de São Paulo</strong>. É um dos poucos edifícios que <strong>conservam o aspecto da arquitetura colonial paulista</strong>.</p>
+    <p style="margin-bottom:0"><strong>Igreja da Ordem Terceira de São Francisco da Penitência:</strong> os franciscanos construíram convento e igreja entre 1642 e 1647, na área do <strong>Largo São Francisco</strong>; em 1676 iniciou-se a capela, que chegou à forma final em <strong>1787</strong>.</p>
+  </div>
+
+  <h4>5 · Ouro Preto — o auge do Barroco mineiro</h4>
+  <p>A arquitetura mineira <strong>não se desenvolveu rapidamente</strong>. A princípio, tentou-se usar a <strong>taipa de pilão</strong> (técnica paulista), mas o <strong>terreno duro e pedregoso</strong>, pouco favorável ao fornecimento de terras argilosas, não rendeu bons resultados. A solução foi recorrer a <strong>muros de pedra</strong>.</p>
+  <p>Esse uso da pedra surgiu lentamente. Enquanto se usava a taipa de pilão — que <strong>não permitia projetar espaços complexos</strong> —, as construções tinham <strong>paredes paralelas</strong>, <strong>interiores retangulares</strong> e <strong>muros lisos</strong>, sem a <strong>sinuosidade</strong> tão característica do Barroco.</p>
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Destaque · Igreja de Nossa Senhora do Pilar (Ouro Preto)</div>
+    <p class="meta">Interior remodelado pelo artista português Francisco Antônio Pombal, em 1736</p>
+    <p style="margin-bottom:0">Foi construída em <strong>taipa</strong>, mas, para receber a <strong>decoração sinuosa</strong> do Barroco, foi preciso <strong>remodelar o interior</strong>. Pombal <strong>revestiu por dentro as velhas paredes</strong>, criando uma <strong>planta poligonal</strong> dentro do compartimento retangular. Sobre esse projeto alterado, entalhadores, escultores, pintores e douradores criaram <strong>um dos interiores de igreja mais representativos do Barroco no Brasil</strong>.</p>
+  </div>
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Obra-prima · Igreja de São Francisco de Assis (Ouro Preto)</div>
+    <p class="meta">Projeto e talha de Aleijadinho · pinturas de Mestre Ataíde</p>
+    <p>É considerada a <strong>obra-prima de Aleijadinho no campo arquitetônico</strong> e uma das construções que <strong>melhor representam o Rococó no Brasil</strong>. O trabalho de <strong>Antônio Francisco Lisboa, o Aleijadinho</strong> (1738–1814), apresenta <strong>medalhões, anjos e fitas</strong> esculpidos em <strong>pedra-sabão</strong>. O interior <strong>não é revestido com excesso de talha dourada</strong>: as <strong>paredes brancas</strong> fazem fundo para esculturas repletas de <strong>linhas curvas, motivos florais, anjos e santos</strong> — variações no estilo e clara <strong>influência do Rococó</strong>.</p>
+    <p>Nela estão obras de <strong>Manuel da Costa Ataíde</strong>, o <strong>Mestre Ataíde</strong> (1762–1830), um dos principais pintores do Barroco mineiro. Sua pintura caracteriza-se pelo <strong>domínio da perspectiva</strong> e pelo predomínio de cores em tons de <strong>vermelho, azul, branco, amarelo e marrom</strong>.</p>
+    <p style="margin-bottom:0"><strong>A obra-prima de Ataíde:</strong> a pintura de <strong>Nossa Senhora da Porciúncula</strong> no teto. Usando técnica semelhante à do italiano <strong>Andrea Pozzo</strong>, Ataíde criou uma <strong>perspectiva em que as colunas parecem avançar para o alto</strong>, sugerindo que o teto <strong>se abre para o céu</strong>. No centro está <strong>Maria, com fenótipo mestiço</strong>, cercada de anjos.</p>
+  </div>
+  <div class="box complement">
+    <div class="box-title"><span class="ic">✦</span>Complemento para melhor compreensão</div>
+    <p style="margin-bottom:0"><strong>Pedra-sabão</strong> é uma rocha macia, fácil de esculpir, abundante em Minas Gerais — por isso tão usada por Aleijadinho. <strong>Andrea Pozzo</strong> foi um artista italiano famoso por pinturas de teto que criam a ilusão de profundidade infinita (o teto "abre" para o céu). Esse recurso de <strong>ilusionismo</strong> — enganar o olho com perspectiva — é tipicamente barroco.</p>
+  </div>
+
+  <h4>6 · Congonhas — a escultura sagrada de Aleijadinho</h4>
+  <div class="box work">
+    <div class="box-title"><span class="ic">▣</span>Destaque · Santuário de Bom Jesus de Matosinhos</div>
+    <p class="meta">Congonhas (MG) · morro Maranhão</p>
+    <p>O santuário é constituído por uma igreja em cujo <strong>adro</strong> estão as esculturas em <strong>pedra-sabão dos doze profetas</strong>: Isaías, Jeremias, Baruque, Ezequiel, Daniel, Oseias, Jonas, Joel, Abdias, Habacuque, Amós e Naum. Eles estão em <strong>posições específicas</strong>, provocando no espectador a sensação de que <strong>se movimentam e gesticulam</strong>, dirigindo-se às pessoas que entram no adro.</p>
+    <p style="margin-bottom:0">Em frente à igreja foram construídas <strong>seis capelas</strong> (três de cada lado), chamadas <strong>"Os Passos da Paixão de Cristo"</strong>. Em cada uma, um conjunto de esculturas <strong>em tamanho natural</strong>, talhadas em <strong>madeira</strong>, narra um momento da Paixão — e em todas se destaca a figura de <strong>Cristo</strong>. Chama a atenção a maneira como o artista retratou as <strong>expressões</strong>: a atenção e a expectativa na oração no horto; a perplexidade e a dor no caminho do Calvário; o sofrimento final na crucificação.</p>
+  </div>
+  <div class="box complement">
+    <div class="box-title"><span class="ic">✦</span>Conceito-chave · Adro</div>
+    <p style="margin-bottom:0"><strong>Adro</strong> é o terreno em frente ou em volta de uma igreja, podendo ser <strong>aberto ou murado</strong>. Em Congonhas, é justamente no adro que estão dispostas as estátuas dos profetas.</p>
+  </div>
+
+  <div class="eyebrow">O grande nome</div>
+  <h3>Antônio Francisco Lisboa, o Aleijadinho</h3>
+  <p>O Aleijadinho (1738–1814) foi o <strong>maior artista do período colonial brasileiro</strong>. Suas criações vão de <strong>projetos inteiros de igrejas</strong> a <strong>esculturas e entalhes delicados</strong>. Em suas mãos, as características do Barroco adquiriram <strong>traços particulares</strong> — uma verdadeira "assinatura" reconhecível nas figuras:</p>
+  <ul class="lesson">
+    <li><strong>Olhos</strong> expressivos, espaçados e <strong>amendoados</strong>, com certa semelhança aos orientais.</li>
+    <li><strong>Nariz</strong> reto e alongado, o que dá muita <strong>força às fisionomias</strong>.</li>
+    <li><strong>Lábios entreabertos</strong>, que trazem ideia de <strong>movimento e vida</strong> à figura.</li>
+    <li><strong>Queixo dividido</strong> e <strong>braços curtos</strong>.</li>
+  </ul>
+  <p>Como materiais, utilizou principalmente a <strong>pedra-sabão</strong> e a <strong>madeira</strong>.</p>
+
+  <div class="box scheme">
+    <div class="box-title">Esquema · O Barroco no Brasil por região</div>
+<pre>OBJETIVO COMUM: propagar a fé católica · base econômica: açúcar e OURO
+                              |
+  SALVADOR (1ª capital, séc. XVII) <span class="ar">→</span> talha dourada · "Igreja de Ouro"
+  PERNAMBUCO/PARAÍBA (açúcar)      <span class="ar">→</span> S. Pedro dos Clérigos: verticalidade
+  RIO DE JANEIRO (porto do ouro)   <span class="ar">→</span> capital em 1763 · nave poligonal
+  SÃO PAULO (região pobre)         <span class="ar">→</span> taipa de pilão · sobriedade · prata
+  OURO PRETO (auge — ouro)         <span class="ar">→</span> <span class="hl">ALEIJADINHO</span> + <span class="hl">MESTRE ATAÍDE</span>
+  CONGONHAS                        <span class="ar">→</span> 12 profetas (pedra-sabão) · Passos
+                              |
+  TÉCNICA DECISIVA:  taipa de pilão = paredes retas (sem sinuosidade)
+                     muros de pedra = permitem a sinuosidade do Barroco
+                              |
+  ORIGINALIDADE:  Rococó europeu = LAICO  ✗
+                  Rococó no Brasil = RELIGIOSO  ✓</pre>
+  </div>
+
+  <div class="box trap">
+    <div class="box-title"><span class="ic">⚠</span>Pontos de atenção e pegadinhas</div>
+    <ul class="lesson">
+      <li><strong>O Aqueduto da Carioca é românico</strong>, não barroco. Ele aparece no contexto do Barroco carioca, mas seu estilo é outro — pegadinha frequente.</li>
+      <li><strong>A originalidade do Barroco brasileiro</strong> está no Rococó <em>religioso</em> (no Brasil) contra o Rococó <em>laico/cortesão</em> (na Europa). Saber explicar isso vale questão.</li>
+      <li><strong>Taipa de pilão x pedra:</strong> a taipa <strong>impede</strong> a sinuosidade barroca; só os muros de pedra permitem as formas curvas. Não inverta.</li>
+      <li><strong>Aleijadinho ≠ Mestre Ataíde.</strong> Aleijadinho = arquitetura e <strong>escultura</strong> (pedra-sabão e madeira). Ataíde = <strong>pintura</strong> (tetos, perspectiva, cores quentes).</li>
+      <li>Nem toda igreja barroca tem talha dourada: a de N. Sra. da Glória do Outeiro e a de São Francisco de Assis de Ouro Preto <strong>não</strong> têm excesso de talha — paredes brancas.</li>
+      <li><strong>Salvador foi a primeira capital</strong> (séc. XVII); o Rio só virou capital em <strong>1763</strong>, por causa do ouro. Não confunda as datas.</li>
+      <li>O Barroco brasileiro é <strong>tardio</strong>: floresce no século XVIII, quando na Europa já estava em declínio.</li>
+    </ul>
+  </div>
+
+  <div class="box exam">
+    <div class="box-title"><span class="ic">★</span>O que mais cai em prova</div>
+    <ul class="lesson">
+      <li>A relação <strong>ouro de Minas ⇄ Barroco mineiro ⇄ Ouro Preto</strong> e o crescimento do Rio como porto.</li>
+      <li>A <strong>originalidade</strong> do Barroco brasileiro: o Rococó religioso (e não laico).</li>
+      <li>O conceito de <strong>talha dourada</strong> e a identificação das igrejas que a usam (ou não).</li>
+      <li><strong>Aleijadinho</strong>: a "assinatura" das figuras (olhos amendoados, nariz reto, lábios entreabertos), os materiais (pedra-sabão e madeira) e os <strong>doze profetas de Congonhas</strong>.</li>
+      <li><strong>Mestre Ataíde</strong>: pintura de teto, perspectiva ilusionista, Maria com <strong>fenótipo mestiço</strong> (a brasilidade da obra).</li>
+      <li>A limitação técnica da <strong>taipa de pilão</strong> e a importância da <strong>nave poligonal</strong> para a sinuosidade barroca.</li>
+    </ul>
+  </div>
+
+  <div class="videos">
+    <div class="eyebrow">Vídeo completo no YouTube</div>
+    <h3>Para aprofundar o Barroco no Brasil</h3>
+    <p class="note">Vídeo público selecionado em resultados de busca. Clique para abrir diretamente a aula recomendada.</p>
+    <div class="video-list">
+      <a class="video" href="https://www.youtube.com/watch?v=ZQ0lkp3qGoM" target="_blank" rel="noopener">
+        <span class="v-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="v-text">
+          <span class="v-name">As principais obras de Aleijadinho — Arte Barroca no Brasil</span>
+          <span class="v-sub">Panorama do Barroco brasileiro e da obra de Aleijadinho</span>
+        </span>
+        <span class="v-go">ABRIR ▸</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="box recap">
+    <div class="box-title"><span class="ic">✓</span>Revisão final · Barroco no Brasil</div>
+    <ol class="lesson">
+      <li>Floresce no <strong>século XVIII</strong>, sustentado pelo <strong>ouro de Minas</strong> e pelo <strong>açúcar</strong>; objetivo: <strong>propagar a fé</strong>.</li>
+      <li>Sua <strong>originalidade</strong> está na fusão com um <strong>Rococó religioso</strong> (no Brasil), e não laico (como na Europa).</li>
+      <li><strong>Regiões:</strong> Salvador (talha dourada), Pernambuco/Paraíba (verticalidade), Rio (nave poligonal), São Paulo (taipa, sobriedade) e <strong>Ouro Preto</strong> (auge).</li>
+      <li>Técnica decisiva: a <strong>taipa de pilão</strong> impede a sinuosidade; só a <strong>pedra</strong> permite as curvas barrocas.</li>
+      <li>Os dois mestres mineiros: <strong>Aleijadinho</strong> (escultura/arquitetura, pedra-sabão) e <strong>Mestre Ataíde</strong> (pintura, perspectiva, Maria mestiça).</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="f-mark">◆ ATELIÊ DE ESTUDOS ◆</div>
+  <p>Aula completa de História da Arte — Neoclassicismo, Romantismo e Barroco no Brasil.</p>
+  <p>Material de estudo para o 2º ano do Ensino Médio · preparação para vestibulares.</p>
+  <p style="margin-top:14px;font-size:.82rem;">Conteúdo baseado no material escolar enviado. Vídeos do YouTube de canais públicos, selecionados em resultados de busca — bons estudos!</p>
+</footer>
+
+<div id="top" title="Voltar ao topo">↑</div>
+
+<script>
+// barra de progresso de leitura
+var progress=document.getElementById('progress');
+var topBtn=document.getElementById('top');
+window.addEventListener('scroll',function(){
+  var h=document.documentElement;
+  var scrolled=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  progress.style.width=scrolled+'%';
+  if(h.scrollTop>600){topBtn.classList.add('show');}else{topBtn.classList.remove('show');}
+});
+topBtn.addEventListener('click',function(){
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+
+</body>
+</html>
